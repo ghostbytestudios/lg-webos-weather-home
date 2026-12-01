@@ -24,6 +24,7 @@ html, body {
   width: 1920px; height: 1080px;
   pointer-events: none;
 }
+#sky { position: absolute; inset: 0; z-index: 0; background: #000; transition: background 2s linear; }
 #fx-back  { z-index: 0; }
 #ui       { position: absolute; inset: 0; z-index: 1; }
 #fx-front { z-index: 2; }

@@ -47,6 +47,6 @@ window.WH_CONFIG = {
     intensity: 1.0,             // 0.0 – 1.0 overall strength
     renderScale: 0.6,           // canvas resolution vs 1080p; lower = faster on slow TVs
     maxFps: 30,
-    sunnyAtNight: false         // clear nights show no overlay unless true
+    sunnyAtNight: false         // clear nights show the starfield instead of sun rays
   }
 };

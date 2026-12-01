@@ -14,8 +14,8 @@
   // WMO weather code → description, icon, effect condition
   function describe(code, isDay) {
     var c = code;
-    if (c === 0)  return { text: isDay ? 'Sunny' : 'Clear',    icon: isDay ? 'sun' : 'moon', fx: 'sunny' };
-    if (c === 1)  return { text: isDay ? 'Mostly Sunny' : 'Mostly Clear', icon: isDay ? 'sun' : 'moon', fx: 'sunny' };
+    if (c === 0)  return { text: isDay ? 'Sunny' : 'Clear',    icon: isDay ? 'sun' : 'moon', fx: isDay ? 'sunny' : 'night' };
+    if (c === 1)  return { text: isDay ? 'Mostly Sunny' : 'Mostly Clear', icon: isDay ? 'sun' : 'moon', fx: isDay ? 'sunny' : 'night', strength: isDay ? 1 : 0.8 };
     if (c === 2)  return { text: 'Partly Cloudy',              icon: isDay ? 'partly' : 'cloud', fx: 'cloudy' };
     if (c === 3)  return { text: 'Cloudy',                     icon: 'cloud',   fx: 'cloudy' };
     if (c === 45 || c === 48) return { text: 'Fog',            icon: 'fog',     fx: 'cloudy' };
@@ -46,13 +46,18 @@
       '?latitude=' + cfg.location.latitude +
       '&longitude=' + cfg.location.longitude +
       '&current=temperature_2m,weather_code,is_day' +
+      '&daily=sunrise,sunset&forecast_days=2' +
       '&temperature_unit=' + cfg.units +
       '&timezone=auto';
     return fetch(url).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function (j) {
-      var data = { temp: j.current.temperature_2m, code: j.current.weather_code, isDay: !!j.current.is_day, at: Date.now() };
+      // daily times are local wall-clock strings; turn them into real instants
+      var off = (j.utc_offset_seconds || 0) * 1000;
+      var toMs = function (t) { return Date.parse(t + ':00Z') - off; };
+      var data = { temp: j.current.temperature_2m, code: j.current.weather_code, isDay: !!j.current.is_day, at: Date.now(),
+        sunrise: j.daily.sunrise.map(toMs), sunset: j.daily.sunset.map(toMs) };
       try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (e) {}
       return data;
     });
