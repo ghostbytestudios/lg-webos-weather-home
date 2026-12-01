@@ -21,7 +21,11 @@ Developer Mode, which needs no root.
 3. Turn **Dev Mode Status** on (the TV reboots), then open the app again and turn
    **Key Server** on. Note the TV's IP address shown there.
 
-## 2. On a computer on the same network
+## 2. Set your location
+Copy `app/js/config.local.example.js` to `app/js/config.local.js` and fill in your
+town's name, latitude and longitude. This file is git-ignored so it stays private.
+
+## 3. On a computer on the same network
 ```bash
 npm install -g @webos-tools/cli
 
@@ -40,7 +44,7 @@ ares-launch  --device tv com.ghostbyte.weatherhome
 Debugging: `ares-inspect --device tv --app com.ghostbyte.weatherhome --open`
 opens Chrome DevTools against the running app.
 
-## 3. Using it
+## 4. Using it
 | Remote button | Action |
 |---|---|
 | ◀ ▶ / OK | Move through the dock / open the app |
@@ -55,9 +59,6 @@ opens Chrome DevTools against the running app.
    the app id, give a `match` with part of its name and the launcher finds it.
 3. Rebuild and reinstall (`./scripts/package.sh`, then `ares-install`).
 
-## If root becomes available later
-If a future root method works on this firmware, the same IPK installs through
-Homebrew Channel. With root, a startup script in `/var/lib/webosbrew/init.d/` can
-launch Weather Home at boot, and a remote-remapping homebrew app can point the
-Home button at `com.ghostbyte.weatherhome`. Keep automatic firmware updates off
-in the meantime, since updates close root holes.
+## Rooted TVs
+On a rooted TV, Weather Home can be the real home screen: it opens at boot and
+the Home button goes straight to it. See [ROOTED-HOME.md](ROOTED-HOME.md).
