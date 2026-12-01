@@ -21,7 +21,7 @@ Minimal pure-black background.
 - Top-right: stock ticker/carousel
 - Bottom: large rounded app icons
 
-**Static reference:** `assets/concept3.jpg` (to be uploaded)
+**Static reference:** `assets/concept3.jpg`
 
 ### Weather Overlay Concepts
 Ambient effects that overlay the home screen based on real conditions:
@@ -58,15 +58,22 @@ These animations were generated as visual targets. Implement as CSS, Canvas, or 
 - Concept artwork and weather animations (upload binaries into `assets/` if not already present)
 
 ## 5. Immediate Next Steps for Agents
-- [ ] Obtain exact TV model + firmware and confirm root method
-- [ ] Prototype Home replacement launcher
-- [ ] Implement weather widget
-- [ ] Implement stock carousel
-- [ ] Build weather-effect system (start simple, refine to match concepts)
-- [ ] Wire app dock to real webOS apps
-- [ ] Add debloat/ad-blocking
-- [ ] Create installable IPK + persistence notes
-- [ ] Test on hardware
+- [x] Obtain exact TV model + firmware and confirm root method — 65UA7050PUB, fw 33.31.80;
+      SlopBro/DangBro "possibly patched" (last rootable 33.31.61). Using Developer Mode instead.
+- [x] Prototype launcher (`app/`) — runs as a normal app; cannot take over Home without root
+- [x] Implement weather widget (Open-Meteo; location set in config.local.js)
+- [x] Implement stock carousel (NVDA, ANT, SPCX, ^GSPC via Yahoo chart API + `service/` for CORS)
+- [x] Build weather-effect system (Canvas 2D: rain, sunny, cloudy, thunder)
+- [x] Wire app dock to webOS app ids (Netflix, YouTube, Prime Video, HDMI 1/2, Settings)
+- [x] Create installable IPK (`scripts/package.sh`) + install notes (`docs/INSTALL.md`)
+- [ ] Test on hardware: verify app ids (esp. Settings), quote service, effect performance
+- [ ] Add debloat/ad-blocking (needs root; blocked for now)
+
+### Implementation notes
+- Effects draw on two canvases: `#fx-back` (behind UI: streaks, mist, lightning) and
+  `#fx-front` (over UI: droplets on glass, sun rays with screen blend).
+- WMO code mapping lives in `app/js/weather.js` (`describe`). Clear nights show no overlay.
+- If effects stutter on the TV, lower `effects.renderScale` / `maxFps` in `config.js`.
 
 ## 6. Risks
 - Rooting is unsupported, firmware-specific, and carries soft-brick risk
