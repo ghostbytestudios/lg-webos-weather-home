@@ -28,7 +28,7 @@ window.WH_CONFIG = {
   // ---- Dock ----
   // Tile look: 'obsidian' (black glass, champagne edge), 'graphite' (brushed metal,
   // engraved marks) or 'aura' (black glass lit by each app's colour).
-  tileStyle: 'obsidian',
+  tileStyle: 'aura',
 
   dock: [
     // id: native webOS app id. altIds: tried in order if id isn't installed.

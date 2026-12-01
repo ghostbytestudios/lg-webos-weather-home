@@ -86,7 +86,8 @@
     host.innerHTML = '';
     slice.forEach(function (q) {
       var el = document.createElement('div');
-      el.className = 'stock';
+      var ch = fmtChange(q.change);
+      el.className = 'stock ' + ch.cls;
       el.innerHTML = tileHtml(q);
       el.querySelector('.sym').textContent = q.label;
       el.querySelector('.price').textContent = fmtPrice(q.price);
