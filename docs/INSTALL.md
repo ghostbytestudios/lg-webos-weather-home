@@ -47,6 +47,13 @@ opens Chrome DevTools against the running app.
 | Red / Green / Yellow / Blue (or 1–4) | Preview rain / sunny / cloudy / thunder |
 | Same colour again, or 0 | Back to live weather |
 | Back | Ignored, so you stay on the home screen |
+| Settings (gear) / Input buttons | Handled by the TV itself, so they work as usual on top of the launcher |
+
+## Adding more apps
+1. Install the app on the TV from the LG Content Store as usual.
+2. Add a line for it to `dock` in `app/js/config.js` (label, icon, id). If you don't know
+   the app id, give a `match` with part of its name and the launcher finds it.
+3. Rebuild and reinstall (`./scripts/package.sh`, then `ares-install`).
 
 ## If root becomes available later
 If a future root method works on this firmware, the same IPK installs through

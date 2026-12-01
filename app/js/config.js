@@ -25,15 +25,20 @@ window.WH_CONFIG = {
   stockRefreshSeconds: 120,
 
   // ---- Dock ----
-  // ids are native webOS app ids. altIds are tried if the first id fails.
+  // Tile look: 'obsidian' (black glass, champagne edge), 'graphite' (brushed metal,
+  // engraved marks) or 'aura' (black glass lit by each app's colour).
+  tileStyle: 'obsidian',
+
   dock: [
-    { label: 'Netflix',     icon: 'icons/netflix.svg',  id: 'netflix' },
-    { label: 'YouTube',     icon: 'icons/youtube.svg',  id: 'youtube.leanback.v4' },
-    { label: 'Prime Video', icon: 'icons/prime.svg',    id: 'amazon' },
-    { label: 'HDMI 1',      icon: 'icons/hdmi.svg',     id: 'com.webos.app.hdmi1' },
-    { label: 'HDMI 2',      icon: 'icons/hdmi.svg',     id: 'com.webos.app.hdmi2' },
-    { label: 'Settings',    icon: 'icons/settings.svg', id: 'com.palm.app.settings',
-      altIds: ['com.webos.app.settings', 'com.webos.app.homeconnect'] }
+    // id: native webOS app id. altIds: tried in order if id isn't installed.
+    // match: if none of the ids work, the installed app whose title matches is used.
+    { label: 'YouTube',     icon: 'youtube', id: 'youtube.leanback.v4', match: 'youtube' },
+    { label: 'Prime Video', icon: 'prime',   id: 'amazon', match: 'prime video' },
+    { label: 'Netflix',     icon: 'netflix', id: 'netflix', match: 'netflix' },
+    { label: 'HBO Max',     icon: 'hbomax',  id: 'com.hbo.hbomax',
+      altIds: ['com.wbd.stream', 'com.hbo.hbonow'], match: 'hbo|^max$' },
+    { label: 'Apple TV',    icon: 'appletv', id: 'com.apple.appletv', match: 'apple tv' },
+    { label: 'Hulu',        icon: 'hulu',    id: 'hulu', match: 'hulu' }
   ],
 
   // ---- Weather effects ----

@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80">
-  <text x="60" y="42" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="34" fill="#1a98ff">prime</text>
-  <path d="M22 54 Q60 74 98 54" stroke="#1a98ff" stroke-width="5" fill="none" stroke-linecap="round"/>
-  <path d="M90 49 L99 53 L93 61" stroke="#1a98ff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
