@@ -2,16 +2,18 @@
 (function () {
   var cfg = window.WH_CONFIG;
   var params = new URLSearchParams(location.search);
-  var demo = params.has('demo');
+  var demo = params.has('demo') || !!window.WH_DEMO;
   var engine, liveFx = { fx: 'none' }, forcedFx = null;
 
   // ---- fit the 1920x1080 stage to whatever the window is ----
   function fit() {
-    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
     var st = document.getElementById('stage');
+    var box = st.parentElement === document.body ? { w: window.innerWidth, h: window.innerHeight }
+      : { w: st.parentElement.clientWidth, h: st.parentElement.clientHeight };
+    var s = Math.min(box.w / 1920, box.h / 1080);
     st.style.transform = 'scale(' + s + ')';
-    st.style.left = ((window.innerWidth - 1920 * s) / 2) + 'px';
-    st.style.top = ((window.innerHeight - 1080 * s) / 2) + 'px';
+    st.style.left = ((box.w - 1920 * s) / 2) + 'px';
+    st.style.top = ((box.h - 1080 * s) / 2) + 'px';
   }
 
   function applyFx() {
@@ -69,8 +71,14 @@
   function init() {
     fit();
     window.addEventListener('resize', fit);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(document.getElementById('stage').parentElement);
     engine = new window.WHEngine(document.getElementById('fx-back'), document.getElementById('fx-front'), cfg.effects);
     window.__whEngine = engine; // handy for debugging from the inspector
+    // small API used by the browser preview page
+    window.WH = {
+      setFx: function (name) { forcedFx = name ? { fx: name, strength: 1 } : null; applyFx(); },
+      setStyle: function (st) { window.Dock.setStyle(st); }
+    };
     window.Dock.build();
     document.addEventListener('keydown', onKey);
     if (demo) document.getElementById('badge').textContent = 'Demo data';

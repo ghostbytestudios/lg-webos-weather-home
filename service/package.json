@@ -1,6 +1,6 @@
 {
   "name": "com.ghostbyte.weatherhome.service",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Fetches stock quotes for Weather Home (avoids browser CORS limits)",
   "main": "service.js"
 }
