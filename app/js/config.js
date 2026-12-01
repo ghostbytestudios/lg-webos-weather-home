@@ -4,11 +4,11 @@
  */
 window.WH_CONFIG = {
   // ---- Weather (Open-Meteo, no API key) ----
+  // Your location lives in js/config.local.js (not committed); this is only a fallback.
   location: {
-    label: 'Williamsburg',      // shown under the temperature
-    zip: '23185',               // for reference only; lat/lon are what is queried
-    latitude: 37.2707,
-    longitude: -76.7075
+    label: 'New York',          // shown under the temperature
+    latitude: 40.7128,
+    longitude: -74.0060
   },
   units: 'fahrenheit',          // 'fahrenheit' or 'celsius'
   weatherRefreshMinutes: 10,

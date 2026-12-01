@@ -56,7 +56,7 @@
   function Night(o) {
     this.W = o.W; this.H = o.H;
     this.k = Math.max(0.3, Math.min(o.strength, 1.3));
-    this.cfg = (window.WH_CONFIG && window.WH_CONFIG.location) || { latitude: 37.27, longitude: -76.71 };
+    this.cfg = (window.WH_CONFIG && window.WH_CONFIG.location) || { latitude: 40.71, longitude: -74.01 };
     this.speed = (window.WH_CONFIG && window.WH_CONFIG.effects && window.WH_CONFIG.effects.skySpeed) || 1;
     this.scale = this.W / (AZ1 - AZ0);              // pixels per degree
     this.t0 = Date.now();

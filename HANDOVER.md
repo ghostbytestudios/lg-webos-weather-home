@@ -61,7 +61,7 @@ These animations were generated as visual targets. Implement as CSS, Canvas, or 
 - [x] Obtain exact TV model + firmware and confirm root method — 65UA7050PUB, fw 33.31.80;
       SlopBro/DangBro "possibly patched" (last rootable 33.31.61). Using Developer Mode instead.
 - [x] Prototype launcher (`app/`) — runs as a normal app; cannot take over Home without root
-- [x] Implement weather widget (Open-Meteo, Williamsburg VA 23185)
+- [x] Implement weather widget (Open-Meteo; location set in config.local.js)
 - [x] Implement stock carousel (NVDA, ANT, SPCX, ^GSPC via Yahoo chart API + `service/` for CORS)
 - [x] Build weather-effect system (Canvas 2D: rain, sunny, cloudy, thunder)
 - [x] Wire app dock to webOS app ids (Netflix, YouTube, Prime Video, HDMI 1/2, Settings)

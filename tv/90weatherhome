@@ -1,0 +1,4 @@
+#!/bin/sh
+# Opens Weather Home ~25 s after boot.
+# Install: copy to /var/lib/webosbrew/init.d/90weatherhome and chmod 755.
+(sleep 25; luna-send-pub -n 1 'luna://com.webos.applicationManager/launch' '{"id":"com.ghostbyte.weatherhome"}') >/dev/null 2>&1 &
