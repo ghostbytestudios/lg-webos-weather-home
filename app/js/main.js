@@ -19,13 +19,40 @@
   function applyFx() {
     var f = forcedFx || liveFx;
     engine.set(f.fx, f.strength || 1);
+    paintSky();
   }
 
   // ---- weather ----
   var DEMO_WEATHER = { temp: 72, code: 2, isDay: true };
+  var sun = null, clockOverride = null;   // clockOverride: hours (0-24) for previews
+
+  // today's sunrise/sunset as instants; falls back to 7:00 / 17:00 local
+  function sunTimes(now) {
+    var d = new Date(now);
+    var at = function (h) { var x = new Date(d); x.setHours(Math.floor(h), Math.round(h % 1 * 60), 0, 0); return x.getTime(); };
+    if (sun && sun.sunrise && sun.sunrise.length) {
+      for (var i = 0; i < sun.sunrise.length; i++) {
+        if (new Date(sun.sunrise[i]).toDateString() === d.toDateString()) return { rise: sun.sunrise[i], set: sun.sunset[i] };
+      }
+      // keep the clock times from the nearest day we have
+      var r = new Date(sun.sunrise[0]), s2 = new Date(sun.sunset[0]);
+      return { rise: at(r.getHours() + r.getMinutes() / 60), set: at(s2.getHours() + s2.getMinutes() / 60) };
+    }
+    return { rise: at(7), set: at(17) };
+  }
+
+  function paintSky() {
+    var now = Date.now();
+    if (clockOverride !== null) { var d = new Date(); d.setHours(0, 0, 0, 0); now = d.getTime() + clockOverride * 3600e3; }
+    var st = sunTimes(now);
+    var f = forcedFx || liveFx;
+    window.Sky.paint(now, st.rise, st.set, f.fx);
+  }
+
   function showWeather(data) {
+    if (data.sunrise) sun = data;
     var d = window.Weather.render(data);
-    if (d.fx === 'sunny' && !data.isDay && !cfg.effects.sunnyAtNight) d = { fx: 'none' };
+    if (d.fx === 'sunny' && !data.isDay && !cfg.effects.sunnyAtNight) d = { fx: 'night' };
     liveFx = d;
     applyFx();
   }
@@ -55,7 +82,7 @@
   // ---- remote keys ----
   // Colour keys preview an effect; press the same key again (or 0) for live weather.
   var FX_KEYS = { 403: 'rain', 404: 'sunny', 405: 'cloudy', 406: 'thunder',
-                  49: 'rain', 50: 'sunny', 51: 'cloudy', 52: 'thunder' };
+                  49: 'rain', 50: 'sunny', 51: 'cloudy', 52: 'thunder', 53: 'night' };
   function onKey(e) {
     if (window.Dock.onKey(e)) { e.preventDefault(); return; }
     var name = FX_KEYS[e.keyCode];
@@ -77,7 +104,8 @@
     // small API used by the browser preview page
     window.WH = {
       setFx: function (name) { forcedFx = name ? { fx: name, strength: 1 } : null; applyFx(); },
-      setStyle: function (st) { window.Dock.setStyle(st); }
+      setStyle: function (st) { window.Dock.setStyle(st); },
+      setClock: function (hours) { clockOverride = hours; paintSky(); }
     };
     window.Dock.build();
     document.addEventListener('keydown', onKey);
@@ -92,6 +120,7 @@
     refreshStocks();
     setInterval(refreshWeather, cfg.weatherRefreshMinutes * 60 * 1000);
     setInterval(refreshStocks, cfg.stockRefreshSeconds * 1000);
+    setInterval(paintSky, 60 * 1000);
 
     // forced effect from URL, handy for previews: ?fx=rain
     if (params.get('fx')) { forcedFx = { fx: params.get('fx'), strength: 1 }; applyFx(); }
