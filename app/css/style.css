@@ -1,0 +1,179 @@
+/* Weather Home – designed on a fixed 1920x1080 stage that is scaled to the screen. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: #000;
+  overflow: hidden;
+  color: #fff;
+  font-family: "LG Smart UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  cursor: default;
+}
+
+#stage {
+  position: absolute; left: 0; top: 0;
+  width: 1920px; height: 1080px;
+  transform-origin: 0 0;
+  background: #000;
+  overflow: hidden;
+}
+
+.fx {
+  position: absolute; left: 0; top: 0;
+  width: 1920px; height: 1080px;
+  pointer-events: none;
+}
+#sky { position: absolute; inset: 0; z-index: 0; background: #000; transition: background 2s linear; }
+#fx-back  { z-index: 0; }
+#ui       { position: absolute; inset: 0; z-index: 1; }
+#fx-front { z-index: 2; }
+#fx-front.screen { mix-blend-mode: screen; }
+
+/* ---------- Weather (top-left) ---------- */
+.weather {
+  position: absolute; left: 100px; top: 72px;
+  text-shadow: 0 2px 12px rgba(0,0,0,.6);
+}
+.weather-main { display: flex; align-items: center; gap: 22px; }
+.weather-icon { width: 92px; height: 92px; display: inline-block; }
+.weather-icon svg { width: 100%; height: 100%; }
+.weather-temp { font-size: 96px; font-weight: 400; letter-spacing: -1px; line-height: 1; }
+.weather-desc { margin-top: 22px; font-size: 38px; color: rgba(255,255,255,.72); }
+.weather-loc  { margin-top: 18px; font-size: 38px; color: rgba(255,255,255,.82); display: flex; align-items: center; gap: 12px; }
+.weather-loc .pin { width: 34px; height: 34px; color: rgba(255,255,255,.72); }
+
+/* ---------- Stocks (top-right) ---------- */
+.stocks {
+  position: absolute; right: 52px; top: 62px;
+  display: flex; gap: 14px;
+}
+.stock {
+  min-width: 222px;
+  padding: 18px 22px 16px;
+  border-radius: 14px;
+  background: rgba(28,28,30,.82);
+  border: 1px solid rgba(255,255,255,.06);
+  transition: opacity .45s ease, transform .45s ease;
+}
+.stock.fade { opacity: 0; transform: translateY(-8px); }
+.stock .sym   { font-size: 32px; font-weight: 500; letter-spacing: .5px; }
+.stock .row   { margin-top: 8px; display: flex; gap: 14px; align-items: baseline; white-space: nowrap; }
+.stock .price { font-size: 28px; color: rgba(255,255,255,.88); font-variant-numeric: tabular-nums; }
+.stock .chg   { font-size: 26px; font-variant-numeric: tabular-nums; }
+.stock .chg.up   { color: #34d158; }
+.stock .chg.down { color: #ff453a; }
+.stock .chg.flat { color: rgba(255,255,255,.5); }
+.stock { position: relative; overflow: hidden; }
+.stock .sym, .stock .row { position: relative; z-index: 1; }
+
+/* Aura stock tiles: black glass lit from below in green (up) or red (down) */
+.style-aura .stock {
+  background: #0b0b0d;
+  border: 1.5px solid rgba(255,255,255,.08);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 10px 24px rgba(0,0,0,.6);
+}
+.style-aura .stock::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(80% 75% at 50% 125%, var(--sglow, rgba(255,255,255,.25)), transparent 72%);
+  opacity: .55;
+  animation: stockPulse 6s ease-in-out infinite;
+}
+.style-aura .stock.up   { --sglow: #34d158; border-color: rgba(52,209,88,.6);  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 36px rgba(52,209,88,.32), 0 10px 24px rgba(0,0,0,.6); }
+.style-aura .stock.down { --sglow: #ff453a; border-color: rgba(255,69,58,.6);  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 36px rgba(255,69,58,.32), 0 10px 24px rgba(0,0,0,.6); }
+.style-aura .stock.flat { --sglow: rgba(200,200,210,.5); }
+.style-aura .stock .chg.up   { color: #4be070; text-shadow: 0 0 12px rgba(52,209,88,.45); }
+.style-aura .stock .chg.down { color: #ff5a50; text-shadow: 0 0 12px rgba(255,69,58,.45); }
+@keyframes stockPulse { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
+
+/* ---------- Dock (bottom) ---------- */
+.dock {
+  position: absolute; left: 0; right: 0; top: 690px;
+  display: flex; justify-content: center; gap: 46px;
+}
+.app {
+  width: 236px;
+  display: flex; flex-direction: column; align-items: center;
+  outline: none; cursor: pointer;
+}
+.app .tile {
+  position: relative;
+  width: 236px; height: 200px;
+  border-radius: 30px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  transition: transform .22s cubic-bezier(.2,.7,.2,1), box-shadow .22s ease, border-color .22s ease, background .22s ease;
+}
+.app .mark { position: relative; z-index: 1; width: 150px; height: 150px; }
+.app .mark svg { width: 100%; height: 100%; display: block; }
+.app .label {
+  margin-top: 30px; font-size: 34px; letter-spacing: .3px;
+  color: rgba(255,255,255,.62);
+  transition: color .22s ease;
+}
+.app.focused .label { color: #fff; }
+.app.focused .tile { transform: translateY(-10px) scale(1.08); }
+
+/* Obsidian: polished black glass, champagne hairline, gold-lit focus */
+.style-obsidian .tile {
+  background: linear-gradient(165deg, #222225 0%, #121214 46%, #070708 100%);
+  border: 1.5px solid rgba(217,192,143,.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 -18px 30px rgba(0,0,0,.55), 0 14px 30px rgba(0,0,0,.65);
+}
+.style-obsidian .tile::before {   /* glass reflection across the top */
+  content: ''; position: absolute; left: -20%; right: -20%; top: -60%; height: 95%;
+  background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0));
+  transform: rotate(-8deg); pointer-events: none;
+}
+.style-obsidian .focused .tile {
+  border-color: #d9c08f;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 0 0 5px rgba(217,192,143,.16),
+              0 0 46px rgba(217,192,143,.28), 0 26px 50px rgba(0,0,0,.8);
+}
+.style-obsidian .focused .label { color: #ecdcb8; }
+
+/* Graphite: brushed dark titanium, marks engraved in one warm silver */
+.style-graphite .tile {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, rgba(0,0,0,.03) 1px 3px),
+    linear-gradient(160deg, #46474c 0%, #2a2b2f 40%, #17181a 100%);
+  border: 1.5px solid rgba(255,255,255,.10);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -2px 0 rgba(0,0,0,.5), 0 14px 30px rgba(0,0,0,.65);
+}
+.style-graphite .mark svg { filter: drop-shadow(0 -1px 0 rgba(0,0,0,.6)) drop-shadow(0 1px 0 rgba(255,255,255,.18)); }
+.style-graphite .focused .tile {
+  border-color: rgba(255,255,255,.75);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 0 0 5px rgba(255,255,255,.10),
+              0 0 40px rgba(255,255,255,.14), 0 26px 50px rgba(0,0,0,.8);
+}
+
+/* Aura: black glass lit from below by each app's own colour */
+.style-aura .tile {
+  background: #0b0b0d;
+  border: 1.5px solid rgba(255,255,255,.07);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 14px 30px rgba(0,0,0,.65);
+}
+.style-aura .tile::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(70% 60% at 50% 115%, var(--glow), transparent 70%);
+  opacity: .32; transition: opacity .22s ease;
+}
+.style-aura .focused .tile {
+  border-color: var(--glow-edge);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 0 4px var(--glow-25),
+              0 0 50px var(--glow-40), 0 26px 50px rgba(0,0,0,.8);
+}
+.style-aura .focused .tile::before { opacity: .75; }
+
+/* ---------- Misc ---------- */
+.toast {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  padding: 16px 30px; border-radius: 40px;
+  background: rgba(40,40,44,.92); font-size: 28px;
+  opacity: 0; transition: opacity .3s ease; pointer-events: none;
+}
+.toast.show { opacity: 1; }
+.badge {
+  position: absolute; right: 52px; bottom: 36px;
+  font-size: 22px; color: rgba(255,255,255,.35);
+}

@@ -16,7 +16,8 @@ These are short proof-of-concept videos showing the desired ambient overlays on 
 | cloudy.mp4    | Cloudy        | Soft mist and drifting shadows       |
 | thunder.mp4   | Thunderstorm  | Lightning flashes with rain          |
 
-**Note:** Binary media files (JPG/MP4) are large. If they are not yet committed, upload them via the GitHub web UI or `git lfs` into this `assets/` folder. The concept animations were generated to match the user's requested weather-reactive effects.
+These are reference targets only and are not bundled in the IPK; the effects are
+re-created procedurally in `app/js/effects/`.
 
 ## Source
 Generated as design concepts during project scoping. Use as visual targets for the launcher implementation.

@@ -1,0 +1,13 @@
+{
+  "id": "com.ghostbyte.weatherhome",
+  "version": "0.4.0",
+  "vendor": "GhostByte Studios",
+  "type": "web",
+  "main": "index.html",
+  "title": "Weather Home",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "resolution": "1920x1080",
+  "bgColor": "#000000",
+  "disableBackHistoryAPI": true
+}
