@@ -41,9 +41,14 @@
     return { rise: at(7), set: at(17) };
   }
 
+  // current time, or the preview's chosen time of day
+  window.WHClock = function () {
+    if (clockOverride === null) return Date.now();
+    var d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime() + clockOverride * 3600e3;
+  };
+
   function paintSky() {
-    var now = Date.now();
-    if (clockOverride !== null) { var d = new Date(); d.setHours(0, 0, 0, 0); now = d.getTime() + clockOverride * 3600e3; }
+    var now = window.WHClock();
     var st = sunTimes(now);
     var f = forcedFx || liveFx;
     window.Sky.paint(now, st.rise, st.set, f.fx);
@@ -105,7 +110,12 @@
     window.WH = {
       setFx: function (name) { forcedFx = name ? { fx: name, strength: 1 } : null; applyFx(); },
       setStyle: function (st) { window.Dock.setStyle(st); },
-      setClock: function (hours) { clockOverride = hours; paintSky(); }
+      setClock: function (hours) { clockOverride = hours; paintSky(); },
+      setSkySpeed: function (x) {
+        cfg.effects.skySpeed = x;
+        var e = engine.effect;
+        if (e && e.speed !== undefined) { e.t0 = Date.now(); e.speed = x; }
+      }
     };
     window.Dock.build();
     document.addEventListener('keydown', onKey);

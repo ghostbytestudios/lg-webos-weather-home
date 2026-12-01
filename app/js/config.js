@@ -48,6 +48,7 @@ window.WH_CONFIG = {
     intensity: 1.0,             // 0.0 – 1.0 overall strength
     renderScale: 0.6,           // canvas resolution vs 1080p; lower = faster on slow TVs
     maxFps: 30,
+    skySpeed: 1,                // night sky rotation: 1 = real time; 60 = an hour of sky per minute
     sunnyAtNight: false         // clear nights show the starfield instead of sun rays
   }
 };
