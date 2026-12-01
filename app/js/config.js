@@ -4,6 +4,7 @@
  */
 window.WH_CONFIG = {
   // ---- Weather (Open-Meteo, no API key) ----
+  // Your location lives in js/config.local.js (not committed); this is only a fallback.
   location: {
     label: 'New York',          // shown under the temperature
     latitude: 40.7128,
