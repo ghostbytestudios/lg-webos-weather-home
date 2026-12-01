@@ -47,8 +47,9 @@
   }
 
   function setStyle(style) {
-    var host = document.getElementById('dock');
-    host.className = 'dock style-' + style;
+    // style class lives on the stage so the stock tiles can follow it too
+    var stage = document.getElementById('stage');
+    stage.className = stage.className.replace(/\bstyle-\w+/g, '').trim() + ' style-' + style;
     items.forEach(function (it) {
       it.el.querySelector('.mark').innerHTML = window.WHIcons.mark(it.app.icon, style);
     });

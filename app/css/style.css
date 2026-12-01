@@ -63,6 +63,27 @@ html, body {
 .stock .chg.up   { color: #34d158; }
 .stock .chg.down { color: #ff453a; }
 .stock .chg.flat { color: rgba(255,255,255,.5); }
+.stock { position: relative; overflow: hidden; }
+.stock .sym, .stock .row { position: relative; z-index: 1; }
+
+/* Aura stock tiles: black glass lit from below in green (up) or red (down) */
+.style-aura .stock {
+  background: #0b0b0d;
+  border: 1.5px solid rgba(255,255,255,.08);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 10px 24px rgba(0,0,0,.6);
+}
+.style-aura .stock::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(80% 75% at 50% 125%, var(--sglow, rgba(255,255,255,.25)), transparent 72%);
+  opacity: .55;
+  animation: stockPulse 6s ease-in-out infinite;
+}
+.style-aura .stock.up   { --sglow: #34d158; border-color: rgba(52,209,88,.6);  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 36px rgba(52,209,88,.32), 0 10px 24px rgba(0,0,0,.6); }
+.style-aura .stock.down { --sglow: #ff453a; border-color: rgba(255,69,58,.6);  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 36px rgba(255,69,58,.32), 0 10px 24px rgba(0,0,0,.6); }
+.style-aura .stock.flat { --sglow: rgba(200,200,210,.5); }
+.style-aura .stock .chg.up   { color: #4be070; text-shadow: 0 0 12px rgba(52,209,88,.45); }
+.style-aura .stock .chg.down { color: #ff5a50; text-shadow: 0 0 12px rgba(255,69,58,.45); }
+@keyframes stockPulse { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
 
 /* ---------- Dock (bottom) ---------- */
 .dock {
