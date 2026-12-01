@@ -1,0 +1,7 @@
+{
+  "id": "com.ghostbyte.weatherhome.service",
+  "description": "Weather Home quote fetcher",
+  "services": [
+    { "name": "com.ghostbyte.weatherhome.service", "description": "Quote fetcher" }
+  ]
+}

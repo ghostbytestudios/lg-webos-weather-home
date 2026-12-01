@@ -1,0 +1,110 @@
+/* Weather Home – designed on a fixed 1920x1080 stage that is scaled to the screen. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: #000;
+  overflow: hidden;
+  color: #fff;
+  font-family: "LG Smart UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  cursor: default;
+}
+
+#stage {
+  position: absolute; left: 0; top: 0;
+  width: 1920px; height: 1080px;
+  transform-origin: 0 0;
+  background: #000;
+  overflow: hidden;
+}
+
+.fx {
+  position: absolute; left: 0; top: 0;
+  width: 1920px; height: 1080px;
+  pointer-events: none;
+}
+#fx-back  { z-index: 0; }
+#ui       { position: absolute; inset: 0; z-index: 1; }
+#fx-front { z-index: 2; }
+#fx-front.screen { mix-blend-mode: screen; }
+
+/* ---------- Weather (top-left) ---------- */
+.weather {
+  position: absolute; left: 100px; top: 72px;
+  text-shadow: 0 2px 12px rgba(0,0,0,.6);
+}
+.weather-main { display: flex; align-items: center; gap: 22px; }
+.weather-icon { width: 92px; height: 92px; display: inline-block; }
+.weather-icon svg { width: 100%; height: 100%; }
+.weather-temp { font-size: 96px; font-weight: 400; letter-spacing: -1px; line-height: 1; }
+.weather-desc { margin-top: 22px; font-size: 38px; color: rgba(255,255,255,.72); }
+.weather-loc  { margin-top: 18px; font-size: 38px; color: rgba(255,255,255,.82); display: flex; align-items: center; gap: 12px; }
+.weather-loc .pin { width: 34px; height: 34px; color: rgba(255,255,255,.72); }
+
+/* ---------- Stocks (top-right) ---------- */
+.stocks {
+  position: absolute; right: 52px; top: 62px;
+  display: flex; gap: 14px;
+}
+.stock {
+  min-width: 222px;
+  padding: 18px 22px 16px;
+  border-radius: 14px;
+  background: rgba(28,28,30,.82);
+  border: 1px solid rgba(255,255,255,.06);
+  transition: opacity .45s ease, transform .45s ease;
+}
+.stock.fade { opacity: 0; transform: translateY(-8px); }
+.stock .sym   { font-size: 32px; font-weight: 500; letter-spacing: .5px; }
+.stock .row   { margin-top: 8px; display: flex; gap: 14px; align-items: baseline; white-space: nowrap; }
+.stock .price { font-size: 28px; color: rgba(255,255,255,.88); font-variant-numeric: tabular-nums; }
+.stock .chg   { font-size: 26px; font-variant-numeric: tabular-nums; }
+.stock .chg.up   { color: #34d158; }
+.stock .chg.down { color: #ff453a; }
+.stock .chg.flat { color: rgba(255,255,255,.5); }
+
+/* ---------- Dock (bottom) ---------- */
+.dock {
+  position: absolute; left: 0; right: 0; top: 690px;
+  display: flex; justify-content: center; gap: 44px;
+}
+.app {
+  width: 250px;
+  display: flex; flex-direction: column; align-items: center;
+  outline: none;
+  cursor: pointer;
+}
+.app .tile {
+  width: 250px; height: 206px;
+  border-radius: 26px;
+  background: #1c1c1e;
+  border: 2px solid rgba(255,255,255,.06);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+}
+.app .tile img { width: 62%; height: 62%; object-fit: contain; }
+.app .label {
+  margin-top: 30px; font-size: 38px; color: rgba(255,255,255,.9);
+  transition: color .18s ease;
+}
+.app.focused .tile {
+  transform: translateY(-6px) scale(1.07);
+  background: #2a2a2d;
+  border-color: rgba(255,255,255,.9);
+  box-shadow: 0 0 0 4px rgba(255,255,255,.18), 0 18px 40px rgba(0,0,0,.7);
+}
+.app.focused .label { color: #fff; }
+
+/* ---------- Misc ---------- */
+.toast {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  padding: 16px 30px; border-radius: 40px;
+  background: rgba(40,40,44,.92); font-size: 28px;
+  opacity: 0; transition: opacity .3s ease; pointer-events: none;
+}
+.toast.show { opacity: 1; }
+.badge {
+  position: absolute; right: 52px; bottom: 36px;
+  font-size: 22px; color: rgba(255,255,255,.35);
+}

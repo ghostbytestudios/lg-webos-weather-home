@@ -14,7 +14,14 @@ Top-right: stock carousel
 Bottom: app dock (Netflix, YouTube, Prime, etc.)
 
 ## Status
-Concept stage. Artwork and animations are in `/assets/`. See `HANDOVER.md` for full context for agents/developers.
+v0.1.0 launcher built (`app/` + `service/`). Installs via LG Developer Mode (no root): see
+[`docs/INSTALL.md`](docs/INSTALL.md). Settings (location, tickers, dock apps, effect strength)
+live in [`app/js/config.js`](app/js/config.js).
+
+Preview in a desktop browser: open `app/index.html?demo` (sample data) and add
+`&fx=rain|sunny|cloudy|thunder` to force an effect.
+
+Defaults: weather for Williamsburg, VA (23185); stocks NVDA, ANT, SPCX, S&P 500.
 
 ## Related Projects
 - [CleanYourTV for webOS](https://github.com/lasharor/cleanyourtv-WebOS)

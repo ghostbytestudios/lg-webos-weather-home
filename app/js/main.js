@@ -1,0 +1,98 @@
+/* Weather Home – wiring. */
+(function () {
+  var cfg = window.WH_CONFIG;
+  var params = new URLSearchParams(location.search);
+  var demo = params.has('demo');
+  var engine, liveFx = { fx: 'none' }, forcedFx = null;
+
+  // ---- fit the 1920x1080 stage to whatever the window is ----
+  function fit() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    var st = document.getElementById('stage');
+    st.style.transform = 'scale(' + s + ')';
+    st.style.left = ((window.innerWidth - 1920 * s) / 2) + 'px';
+    st.style.top = ((window.innerHeight - 1080 * s) / 2) + 'px';
+  }
+
+  function applyFx() {
+    var f = forcedFx || liveFx;
+    engine.set(f.fx, f.strength || 1);
+  }
+
+  // ---- weather ----
+  var DEMO_WEATHER = { temp: 72, code: 2, isDay: true };
+  function showWeather(data) {
+    var d = window.Weather.render(data);
+    if (d.fx === 'sunny' && !data.isDay && !cfg.effects.sunnyAtNight) d = { fx: 'none' };
+    liveFx = d;
+    applyFx();
+  }
+  function refreshWeather() {
+    if (demo) { showWeather(DEMO_WEATHER); return; }
+    window.Weather.fetch().then(showWeather).catch(function () {
+      var c = window.Weather.cached();
+      if (c) showWeather(c);
+      else document.getElementById('weather-desc').textContent = 'Weather unavailable';
+      document.getElementById('weather-loc').textContent = cfg.location.label;
+    });
+  }
+
+  // ---- stocks ----
+  var DEMO_STOCKS = [
+    { label: 'NVDA', price: 181.42, change: 1.32 }, { label: 'ANT', price: 412.67, change: 0.74 },
+    { label: 'SPCX', price: 158.85, change: -1.15 }, { label: 'S&P 500', price: 6847.35, change: 0.63 }
+  ];
+  function refreshStocks() {
+    if (demo) { window.Stocks.set(DEMO_STOCKS); return; }
+    window.Stocks.fetchAll(cfg.stocks).then(function (q) {
+      var anyOk = q.some(function (x) { return x.price !== null; });
+      window.Stocks.set(anyOk ? q : (window.Stocks.cached() || q));
+    });
+  }
+
+  // ---- remote keys ----
+  // Colour keys preview an effect; press the same key again (or 0) for live weather.
+  var FX_KEYS = { 403: 'rain', 404: 'sunny', 405: 'cloudy', 406: 'thunder',
+                  49: 'rain', 50: 'sunny', 51: 'cloudy', 52: 'thunder' };
+  function onKey(e) {
+    if (window.Dock.onKey(e)) { e.preventDefault(); return; }
+    var name = FX_KEYS[e.keyCode];
+    if (name) {
+      forcedFx = (forcedFx && forcedFx.fx === name) ? null : { fx: name, strength: 1 };
+      window.Dock.toast(forcedFx ? 'Preview: ' + name : 'Live weather');
+      applyFx(); e.preventDefault(); return;
+    }
+    if (e.keyCode === 48) { forcedFx = null; window.Dock.toast('Live weather'); applyFx(); return; }
+    if (e.keyCode === 461 || e.keyCode === 8) { e.preventDefault(); } // Back: stay on the home screen
+  }
+
+  function init() {
+    fit();
+    window.addEventListener('resize', fit);
+    engine = new window.WHEngine(document.getElementById('fx-back'), document.getElementById('fx-front'), cfg.effects);
+    window.__whEngine = engine; // handy for debugging from the inspector
+    window.Dock.build();
+    document.addEventListener('keydown', onKey);
+    if (demo) document.getElementById('badge').textContent = 'Demo data';
+
+    var c = window.Weather.cached();
+    if (c && !demo) showWeather(c);
+    var s = window.Stocks.cached();
+    if (s && !demo) window.Stocks.set(s);
+
+    refreshWeather();
+    refreshStocks();
+    setInterval(refreshWeather, cfg.weatherRefreshMinutes * 60 * 1000);
+    setInterval(refreshStocks, cfg.stockRefreshSeconds * 1000);
+
+    // forced effect from URL, handy for previews: ?fx=rain
+    if (params.get('fx')) { forcedFx = { fx: params.get('fx'), strength: 1 }; applyFx(); }
+
+    // refresh when the app comes back to the foreground
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) { refreshWeather(); refreshStocks(); }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
