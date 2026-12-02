@@ -25,9 +25,14 @@ html, body {
   pointer-events: none;
 }
 #sky { position: absolute; inset: 0; z-index: 0; background: #000; transition: background 2s linear; }
-#fx-back  { z-index: 0; }
-#ui       { position: absolute; inset: 0; z-index: 1; }
-#fx-front { z-index: 2; }
+/* Layers, back to front: sky, (clear-night stars), flyover planes and trails,
+   clouds/rain/lightning, flyover tags, UI, glass drops and sun glare. */
+#fly      { z-index: 1; }
+#fx-back  { z-index: 2; }
+#stage.fx-night #fx-back { z-index: 0; }  /* stars sit behind the planes */
+#fly-tags { z-index: 3; }
+#ui       { position: absolute; inset: 0; z-index: 4; }
+#fx-front { z-index: 5; }
 #fx-front.screen { mix-blend-mode: screen; }
 
 /* ---------- Weather (top-left) ---------- */
@@ -177,3 +182,16 @@ html, body {
   position: absolute; right: 52px; bottom: 36px;
   font-size: 22px; color: rgba(255,255,255,.35);
 }
+
+/* ---------- Flyover tags ---------- */
+.fly-tag {
+  position: absolute; left: 0; top: 0;
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 12px 6px 8px; border-radius: 12px;
+  background: rgba(8,10,16,.42); border: 1px solid rgba(255,255,255,.07);
+  white-space: nowrap; will-change: transform, opacity; opacity: 0;
+}
+.fly-tag img { width: 84px; height: 28px; }
+.fly-tag .a { font-size: 19px; font-weight: 600; letter-spacing: .3px; }
+.fly-tag .a span { font-weight: 400; color: rgba(255,255,255,.6); margin-left: 6px; }
+.fly-tag .b { font-size: 16px; color: rgba(255,255,255,.68); font-variant-numeric: tabular-nums; }

@@ -37,7 +37,7 @@ ares-novacom --device tv --getkey
 
 # build and install
 ./scripts/package.sh
-ares-install --device tv dist/com.ghostbyte.weatherhome_0.1.0_all.ipk
+ares-install --device tv dist/com.ghostbyte.weatherhome_0.5.0_all.ipk
 ares-launch  --device tv com.ghostbyte.weatherhome
 ```
 
@@ -50,6 +50,7 @@ opens Chrome DevTools against the running app.
 | ◀ ▶ / OK | Move through the dock / open the app |
 | Red / Green / Yellow / Blue (or 1–4) | Preview rain / sunny / cloudy / thunder |
 | Same colour again, or 0 | Back to live weather |
+| 6 | Planes overhead on / off |
 | Back | Ignored, so you stay on the home screen |
 | Settings (gear) / Input buttons | Handled by the TV itself, so they work as usual on top of the launcher |
 

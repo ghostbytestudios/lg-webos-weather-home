@@ -50,5 +50,23 @@ window.WH_CONFIG = {
     maxFps: 30,
     skySpeed: 1,                // night sky rotation: 1 = real time; 60 = an hour of sky per minute
     sunnyAtNight: false         // clear nights show the starfield instead of sun rays
+  },
+
+  // ---- Flyover: real planes overhead (Airplanes.live, no API key) ----
+  // Planes near your location drift across on their real heading with a small tag
+  // and a misty trail. Press 6 on the remote to turn it on or off.
+  flyover: {
+    enabled: true,
+    radiusNm: 30,               // look this far around home (nautical miles, max 250)
+    pollSeconds: 10,            // how often to ask for new positions (API allows ~1/second)
+    maxPlanes: 4,               // planes on screen at once
+    spawnGapSeconds: 6,         // minimum gap between new planes appearing
+    cooldownMinutes: 15,        // don't show the same aircraft again for this long
+    minAltitudeFt: 1000,        // skip planes on approach / in the pattern
+    maxAltitudeFt: 45000,
+    speed: 1,                   // crossing speed multiplier
+    showTags: true,             // picture + callsign tag beside each plane
+    renderScale: 0.75,          // canvas resolution vs 1080p; lower = faster
+    maxFps: 30
   }
 };
