@@ -3,7 +3,7 @@
   var cfg = window.WH_CONFIG;
   var params = new URLSearchParams(location.search);
   var demo = params.has('demo') || !!window.WH_DEMO;
-  var engine, liveFx = { fx: 'none' }, forcedFx = null;
+  var engine, flyover = null, liveFx = { fx: 'none' }, forcedFx = null;
 
   // ---- fit the 1920x1080 stage to whatever the window is ----
   function fit() {
@@ -19,6 +19,8 @@
   function applyFx() {
     var f = forcedFx || liveFx;
     engine.set(f.fx, f.strength || 1);
+    document.getElementById('stage').classList.toggle('fx-night', f.fx === 'night');
+    if (flyover) flyover.setWeather(f.fx);
     paintSky();
   }
 
@@ -84,6 +86,42 @@
     });
   }
 
+  // ---- flyover (planes overhead) ----
+  var flightFails = 0;
+  function refreshFlights() {
+    if (!flyover || !flyover.enabled) return;
+    var loc = cfg.location, fo = cfg.flyover;
+    if (demo) { flyover.update(window.Flights.demo(loc.latitude, loc.longitude)); return; }
+    window.Flights.fetchNear(loc.latitude, loc.longitude, fo.radiusNm).then(function (list) {
+      flightFails = 0;
+      flyover.update(list);
+    }).catch(function (e) {
+      flightFails++;
+      if (flightFails === 3 && window.console) console.warn('Flyover: flights unavailable', e && e.message);
+    });
+  }
+  function setFlyover(on) {
+    if (!flyover) return;
+    flyover.setEnabled(on);
+    try { localStorage.setItem('wh.flyover', on ? '1' : '0'); } catch (e) {}
+    if (on) refreshFlights();
+  }
+  function initFlyover() {
+    var fo = cfg.flyover;
+    if (!fo || !window.Flyover) return;
+    flyover = new window.Flyover(document.getElementById('fly'), document.getElementById('fly-tags'), fo);
+    flyover.setHome(cfg.location.latitude, cfg.location.longitude);
+    var saved = null;
+    try { saved = localStorage.getItem('wh.flyover'); } catch (e) {}
+    var on = saved === null ? fo.enabled !== false : saved === '1';
+    flyover.setEnabled(on);
+    if (on) {
+      refreshFlights();
+      if (demo) flyover.prefill();
+    }
+    setInterval(refreshFlights, Math.max(2, fo.pollSeconds || 10) * 1000);
+  }
+
   // ---- remote keys ----
   // Colour keys preview an effect; press the same key again (or 0) for live weather.
   var FX_KEYS = { 403: 'rain', 404: 'sunny', 405: 'cloudy', 406: 'thunder',
@@ -96,6 +134,11 @@
       window.Dock.toast(forcedFx ? 'Preview: ' + name : 'Live weather');
       applyFx(); e.preventDefault(); return;
     }
+    if (e.keyCode === 54 && flyover) {   // 6: planes overhead on/off
+      setFlyover(!flyover.enabled);
+      window.Dock.toast(flyover.enabled ? 'Planes overhead on' : 'Planes overhead off');
+      e.preventDefault(); return;
+    }
     if (e.keyCode === 48) { forcedFx = null; window.Dock.toast('Live weather'); applyFx(); return; }
     if (e.keyCode === 461 || e.keyCode === 8) { e.preventDefault(); } // Back: stay on the home screen
   }
@@ -106,10 +149,12 @@
     if (window.ResizeObserver) new ResizeObserver(fit).observe(document.getElementById('stage').parentElement);
     engine = new window.WHEngine(document.getElementById('fx-back'), document.getElementById('fx-front'), cfg.effects);
     window.__whEngine = engine; // handy for debugging from the inspector
+    initFlyover();
     // small API used by the browser preview page
     window.WH = {
       setFx: function (name) { forcedFx = name ? { fx: name, strength: 1 } : null; applyFx(); },
       setStyle: function (st) { window.Dock.setStyle(st); },
+      setFlyover: function (on) { setFlyover(!!on); },
       setClock: function (hours) { clockOverride = hours; paintSky(); },
       setSkySpeed: function (x) {
         cfg.effects.skySpeed = x;
