@@ -2,13 +2,23 @@
 # Backup for the Home button: whenever LG's stock home (com.webos.app.home)
 # comes to the foreground, reopen Weather Home. LG's home flashes briefly;
 # the Input Hook keybind (keybinds.json) avoids the flash.
+# Exception: if you were in Weather Home just before (you chose its TV Home
+# button), LG's home is left alone so you can use it.
 # Install: copy to /var/lib/webosbrew/init.d/91homewatch and chmod 755.
 (
 sleep 20
 while true; do
+  prev=""
   luna-send -i 'luna://com.webos.applicationManager/getForegroundAppInfo' '{"subscribe":true}' | while read -r line; do
     case "$line" in
-      *'"appId":"com.webos.app.home"'*) luna-send-pub -n 1 'luna://com.webos.applicationManager/launch' '{"id":"com.ghostbyte.weatherhome"}' ;;
+      *'"appId":"com.webos.app.home"'*)
+        # only bounce when arriving from another app (or at boot); the TV repeats
+        # this event, so a home->home repeat must not count as a new arrival
+        case "$prev" in wh|home) ;; *) luna-send-pub -n 1 'luna://com.webos.applicationManager/launch' '{"id":"com.ghostbyte.weatherhome"}' ;; esac
+        prev=home ;;
+      *'"appId":"com.ghostbyte.weatherhome"'*) prev=wh ;;
+      *'"appId":""'*) ;;
+      *'"appId":'*) prev=other ;;
     esac
   done
   sleep 5

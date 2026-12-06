@@ -66,18 +66,84 @@
         ' M70 18 V56' +
         ' M80 28 V46 Q80 56 90 56 Q100 56 100 46 V28 M100 46 V56';
       return svg('<g transform="translate(60 60) scale(0.86) translate(-55 -37)">' + strokes(d, c, 8) + '</g>');
+    },
+    disney: function (m) {
+      var c = m || '#eef3ff';
+      return svg(
+        strokes('M16 50 Q58 6 104 40', m || '#4f8cff', 5) +
+        strokes('M30 56 V98 M30 56 Q72 54 72 77 Q72 98 30 98', c, 8) +
+        strokes('M82 77 H106 M94 65 V89', c, 7));
+    },
+    paramount: function (m) {
+      var c = m || '#2f7bff', stars = '';
+      for (var i = 0; i < 9; i++) {
+        var a = (200 + i * 17.5) * Math.PI / 180;
+        stars += '<circle cx="' + (60 + 46 * Math.cos(a)).toFixed(1) + '" cy="' + (80 + 46 * Math.sin(a)).toFixed(1) + '" r="3.6" fill="' + c + '"/>';
+      }
+      return svg(stars +
+        '<path d="M24 98 L50 58 L60 70 L70 52 L96 98 Z" fill="' + c + '"/>' +
+        strokes('M92 62 H110 M101 53 V71', m || '#eef3ff', 6));
+    },
+    peacock: function (m) {
+      var cols = ['#fccc12', '#ff7112', '#ef1541', '#b01fce', '#069de0', '#05ac3f'], out = '';
+      for (var i = 0; i < 6; i++) {
+        var a = (-165 + i * 30) * Math.PI / 180;
+        out += strokes('M' + (60 + 16 * Math.cos(a)).toFixed(1) + ' ' + (88 + 16 * Math.sin(a)).toFixed(1) +
+          ' L' + (60 + 52 * Math.cos(a)).toFixed(1) + ' ' + (88 + 52 * Math.sin(a)).toFixed(1), m || cols[i], 13);
+      }
+      return svg(out);
+    },
+    spotify: function (m) {
+      var k = '#0b0b0d';
+      return svg('<circle cx="60" cy="60" r="46" fill="' + (m || '#1ed760') + '"/>' +
+        strokes('M33 47 Q61 36 89 52', k, 9) + strokes('M37 63 Q61 54 84 67', k, 7.5) + strokes('M42 78 Q61 71 78 81', k, 6));
+    },
+    plex: function (m) {
+      return svg('<path d="M40 22 H64 L88 60 L64 98 H40 L64 60 Z" fill="' + (m || '#e5a00d') + '"/>');
+    },
+    livetv: function (m) {
+      var c = m || '#c9d0ff';
+      return svg(
+        strokes('M42 18 L60 36 L78 18', c, 6) +
+        '<rect x="16" y="38" width="88" height="58" rx="12" fill="none" stroke="' + c + '" stroke-width="6"/>' +
+        '<path d="M52 54 V80 L74 67 Z" fill="' + (m || '#ff4d5a') + '"/>');
     }
   };
 
+  // Fallback for apps without a drawn mark: the label's initials in the app's colour.
+  function monogram(text, colour) {
+    var t = String(text || '?').slice(0, 2);
+    return svg('<text x="60" y="' + (t.length > 1 ? 78 : 82) + '" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif"' +
+      ' font-weight="700" font-size="' + (t.length > 1 ? 54 : 68) + '" fill="' + colour + '">' +
+      t.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</text>');
+  }
+  function initials(label) {
+    var w = String(label || '').replace(/[^A-Za-z0-9+ ]/g, '').split(/\s+/).filter(Boolean);
+    if (!w.length) return '?';
+    if (w.length === 1) return w[0].charAt(0).toUpperCase() + (/\+$/.test(w[0]) ? '+' : w[0].charAt(1).toLowerCase());
+    return (w[0].charAt(0) + w[1].charAt(0)).toUpperCase();
+  }
+
+  // name: a drawn mark, or an app object { icon, label, color, initials }.
   function mark(name, style) {
-    var f = MARKS[name];
-    if (!f) return '';
-    return f(style === 'graphite' ? '#e9e6df' : null);
+    var app = (name && typeof name === 'object') ? name : { icon: name };
+    var mono = style === 'graphite' ? '#e9e6df' : null;
+    var f = MARKS[app.icon];
+    if (f) return f(mono);
+    if (!app.label && !app.initials) return '';
+    return monogram(app.initials || initials(app.label), mono || app.color || '#d8d8e0');
+  }
+
+  // LG-style house, for the TV Home button.
+  function house(colour) {
+    return svg(strokes('M22 58 L60 26 L98 58 M32 52 V94 H88 V52 M52 94 V70 H68 V94', colour || '#fff', 7));
   }
 
   // Brand colours, used by the aura style for the glow behind each mark.
   var GLOW = { youtube: '#ff0033', prime: '#1fa3ff', netflix: '#e50914',
-               hbomax: '#7b4dff', appletv: '#c8c8d0', hulu: '#1ce783' };
+               hbomax: '#7b4dff', appletv: '#c8c8d0', hulu: '#1ce783',
+               disney: '#2b6bff', paramount: '#0a66ff', peacock: '#b01fce', spotify: '#1ed760',
+               plex: '#e5a00d', livetv: '#8a96ff' };
 
-  window.WHIcons = { mark: mark, glow: GLOW, names: Object.keys(MARKS) };
+  window.WHIcons = { mark: mark, house: house, glow: GLOW, names: Object.keys(MARKS) };
 })();

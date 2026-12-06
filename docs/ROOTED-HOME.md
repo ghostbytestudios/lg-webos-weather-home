@@ -55,6 +55,8 @@ The number after `id =>` is what your remote sends. Use it instead of 773.
 [`tv/91homewatch`](../tv/91homewatch) watches the foreground app and reopens
 Weather Home whenever LG's home (`com.webos.app.home`) comes up, for example if
 Input Hook isn't running. LG's home flashes briefly in that case.
+It leaves LG's home alone when you arrive there from Weather Home, which is how the
+dock's **TV Home** button gets you out to the stock home screen.
 ```sh
 cp 91homewatch /var/lib/webosbrew/init.d/91homewatch
 chmod 755 /var/lib/webosbrew/init.d/91homewatch
