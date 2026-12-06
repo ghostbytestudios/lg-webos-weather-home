@@ -56,7 +56,7 @@ opens Chrome DevTools against the running app.
 
 ## Adding more apps
 1. Install the app on the TV from the LG Content Store as usual.
-2. Add a line for it to `dock` in `app/js/config.js` (label, icon, id). If you don't know
+2. Add a line for it to `dock` in `app/js/config.js` (label, id, and an `icon` or a `color`). Every 6 entries make a row. If you don't know
    the app id, give a `match` with part of its name and the launcher finds it.
 3. Rebuild and reinstall (`./scripts/package.sh`, then `ares-install`).
 

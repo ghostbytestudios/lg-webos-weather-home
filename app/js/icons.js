@@ -69,15 +69,38 @@
     }
   };
 
+  // Fallback for apps without a drawn mark: the label's initials in the app's colour.
+  function monogram(text, colour) {
+    var t = String(text || '?').slice(0, 2);
+    return svg('<text x="60" y="' + (t.length > 1 ? 78 : 82) + '" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif"' +
+      ' font-weight="700" font-size="' + (t.length > 1 ? 54 : 68) + '" fill="' + colour + '">' +
+      t.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</text>');
+  }
+  function initials(label) {
+    var w = String(label || '').replace(/[^A-Za-z0-9+ ]/g, '').split(/\s+/).filter(Boolean);
+    if (!w.length) return '?';
+    if (w.length === 1) return w[0].charAt(0).toUpperCase() + (/\+$/.test(w[0]) ? '+' : w[0].charAt(1).toLowerCase());
+    return (w[0].charAt(0) + w[1].charAt(0)).toUpperCase();
+  }
+
+  // name: a drawn mark, or an app object { icon, label, color, initials }.
   function mark(name, style) {
-    var f = MARKS[name];
-    if (!f) return '';
-    return f(style === 'graphite' ? '#e9e6df' : null);
+    var app = (name && typeof name === 'object') ? name : { icon: name };
+    var mono = style === 'graphite' ? '#e9e6df' : null;
+    var f = MARKS[app.icon];
+    if (f) return f(mono);
+    if (!app.label && !app.initials) return '';
+    return monogram(app.initials || initials(app.label), mono || app.color || '#d8d8e0');
+  }
+
+  // LG-style house, for the TV Home button.
+  function house(colour) {
+    return svg(strokes('M22 58 L60 26 L98 58 M32 52 V94 H88 V52 M52 94 V70 H68 V94', colour || '#fff', 7));
   }
 
   // Brand colours, used by the aura style for the glow behind each mark.
   var GLOW = { youtube: '#ff0033', prime: '#1fa3ff', netflix: '#e50914',
                hbomax: '#7b4dff', appletv: '#c8c8d0', hulu: '#1ce783' };
 
-  window.WHIcons = { mark: mark, glow: GLOW, names: Object.keys(MARKS) };
+  window.WHIcons = { mark: mark, house: house, glow: GLOW, names: Object.keys(MARKS) };
 })();

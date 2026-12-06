@@ -30,6 +30,7 @@ window.WH_CONFIG = {
   // engraved marks) or 'aura' (black glass lit by each app's colour).
   tileStyle: 'aura',
 
+  // Rows: Up/Down on the remote flips between rows of 6.
   dock: [
     // id: native webOS app id. altIds: tried in order if id isn't installed.
     // match: if none of the ids work, the installed app whose title matches is used.
@@ -39,8 +40,20 @@ window.WH_CONFIG = {
     { label: 'HBO Max',     icon: 'hbomax',  id: 'com.hbo.hbomax',
       altIds: ['com.wbd.stream', 'com.hbo.hbonow'], match: 'hbo|^max$' },
     { label: 'Apple TV',    icon: 'appletv', id: 'com.apple.appletv', match: 'apple tv' },
-    { label: 'Hulu',        icon: 'hulu',    id: 'hulu', match: 'hulu' }
+    { label: 'Hulu',        icon: 'hulu',    id: 'hulu', match: 'hulu' },
+
+    // ---- Row 2 (press Down). Every 6 entries make a row; add as many as you like. ----
+    // No drawn icon? Leave icon out: the tile shows the label's initials in `color`.
+    { label: 'Disney+',     color: '#2b6bff', id: 'com.disney.disneyplus-prod', match: 'disney' },
+    { label: 'Paramount+',  color: '#0a66ff', id: 'com.cbs-all-access.webapp.prod', match: 'paramount' },
+    { label: 'Peacock',     color: '#f5c518', id: 'com.peacock.tv', altIds: ['peacocktv'], match: 'peacock' },
+    { label: 'Spotify',     color: '#1ed760', id: 'spotify-beehive', match: 'spotify' },
+    { label: 'Plex',        color: '#e5a00d', id: 'cdp-30', match: 'plex' },
+    { label: 'Live TV',     color: '#9aa7ff', initials: 'TV', id: 'com.webos.app.livetv', match: 'live tv' }
   ],
+  dockRowSize: 6,               // apps per row
+  // The round button at the right of the dock: opens LG's own home screen.
+  tvHome: { label: 'TV Home', id: 'com.webos.app.home' },
 
   // ---- Weather effects ----
   effects: {

@@ -38,7 +38,8 @@ Your location goes in `app/js/config.local.js`, which is git-ignored so it stays
 Copy [`config.local.example.js`](app/js/config.local.example.js) to start.
 
 **Adding an app to the dock:** install it from the LG Content Store, then add a line to
-`dock` in `config.js` (label, icon, app id) and rebuild.
+`dock` in `config.js` (label, app id, and either a drawn `icon` or a `color` for a lettered
+tile) and rebuild. Every 6 entries make a row; Up/Down on the remote flips between rows.
 
 ## Install
 - **Any TV, no root:** Developer Mode. See [docs/INSTALL.md](docs/INSTALL.md).
@@ -51,6 +52,8 @@ Build the package with `./scripts/package.sh` (needs `@webos-tools/cli`).
 | Button | Action |
 |---|---|
 | ◀ ▶ / OK | Move through the dock / open an app |
+| ▲ ▼ | Flip to the previous / next row of apps |
+| ▶ past the last app, then OK | **TV Home**: open LG's own home screen |
 | Red / Green / Yellow / Blue (or 1–4) | Preview rain / sunny / cloudy / thunder |
 | 5 | Preview the clear night sky |
 | 6 | Planes overhead on / off (remembered) |
