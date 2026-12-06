@@ -12,7 +12,9 @@ while true; do
   luna-send -i 'luna://com.webos.applicationManager/getForegroundAppInfo' '{"subscribe":true}' | while read -r line; do
     case "$line" in
       *'"appId":"com.webos.app.home"'*)
-        [ "$prev" = wh ] || luna-send-pub -n 1 'luna://com.webos.applicationManager/launch' '{"id":"com.ghostbyte.weatherhome"}'
+        # only bounce when arriving from another app (or at boot); the TV repeats
+        # this event, so a home->home repeat must not count as a new arrival
+        case "$prev" in wh|home) ;; *) luna-send-pub -n 1 'luna://com.webos.applicationManager/launch' '{"id":"com.ghostbyte.weatherhome"}' ;; esac
         prev=home ;;
       *'"appId":"com.ghostbyte.weatherhome"'*) prev=wh ;;
       *'"appId":""'*) ;;

@@ -43,13 +43,14 @@ window.WH_CONFIG = {
     { label: 'Hulu',        icon: 'hulu',    id: 'hulu', match: 'hulu' },
 
     // ---- Row 2 (press Down). Every 6 entries make a row; add as many as you like. ----
-    // No drawn icon? Leave icon out: the tile shows the label's initials in `color`.
-    { label: 'Disney+',     color: '#2b6bff', id: 'com.disney.disneyplus-prod', match: 'disney' },
-    { label: 'Paramount+',  color: '#0a66ff', id: 'com.cbs-all-access.webapp.prod', match: 'paramount' },
-    { label: 'Peacock',     color: '#f5c518', id: 'com.peacock.tv', altIds: ['peacocktv'], match: 'peacock' },
-    { label: 'Spotify',     color: '#1ed760', id: 'spotify-beehive', match: 'spotify' },
-    { label: 'Plex',        color: '#e5a00d', id: 'cdp-30', match: 'plex' },
-    { label: 'Live TV',     color: '#9aa7ff', initials: 'TV', id: 'com.webos.app.livetv', match: 'live tv' }
+    // No drawn icon for an app? Leave icon out and give it a color: '#rrggbb';
+    // the tile then shows the label's initials in that colour.
+    { label: 'Disney+',     icon: 'disney', id: 'com.disney.disneyplus-prod', match: 'disney' },
+    { label: 'Paramount+',  icon: 'paramount', id: 'com.cbs-all-access.webapp.prod', match: 'paramount' },
+    { label: 'Peacock',     icon: 'peacock', id: 'com.peacock.tv', altIds: ['peacocktv'], match: 'peacock' },
+    { label: 'Spotify',     icon: 'spotify', id: 'spotify-beehive', match: 'spotify' },
+    { label: 'Plex',        icon: 'plex', id: 'cdp-30', match: 'plex' },
+    { label: 'Live TV',     icon: 'livetv', id: 'com.webos.app.livetv', match: 'live tv' }
   ],
   dockRowSize: 6,               // apps per row
   // The round button at the right of the dock: opens LG's own home screen.
