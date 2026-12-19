@@ -50,7 +50,10 @@ window.WH_CONFIG = {
     { label: 'Peacock',     icon: 'peacock', id: 'com.peacock.tv', altIds: ['peacocktv'], match: 'peacock' },
     { label: 'Spotify',     icon: 'spotify', id: 'spotify-beehive', match: 'spotify' },
     { label: 'Plex',        icon: 'plex', id: 'cdp-30', match: 'plex' },
-    { label: 'Live TV',     icon: 'livetv', id: 'com.webos.app.livetv', match: 'live tv' }
+    { label: 'Live TV',     icon: 'livetv', id: 'com.webos.app.livetv', match: 'live tv' },
+
+    // ---- Row 3 ----
+    { label: 'Homebrew',    color: '#cf5cff', initials: 'HB', id: 'org.webosbrew.hbchannel', match: 'homebrew' }
   ],
   dockRowSize: 6,               // apps per row
   // The round button at the right of the dock: opens LG's own home screen.
